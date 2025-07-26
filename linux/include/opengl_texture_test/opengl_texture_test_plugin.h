@@ -14,6 +14,7 @@ G_BEGIN_DECLS
 typedef struct _OpenglTextureTestPlugin OpenglTextureTestPlugin;
 typedef struct {
   GObjectClass parent_class;
+  int64_t texture_id;
 } OpenglTextureTestPluginClass;
 
 FLUTTER_PLUGIN_EXPORT GType opengl_texture_test_plugin_get_type();

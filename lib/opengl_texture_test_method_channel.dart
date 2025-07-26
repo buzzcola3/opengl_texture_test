@@ -16,4 +16,16 @@ class MethodChannelOpenglTextureTest extends OpenglTextureTestPlatform {
     );
     return version;
   }
+
+  @override
+  Future<int> createTexture() async {
+    final textureId = await methodChannel.invokeMethod<int>('createTexture');
+    if (textureId == null) {
+      throw PlatformException(
+        code: 'NULL_TEXTURE_ID',
+        message: 'Failed to create texture: returned null textureId',
+      );
+    }
+    return textureId;
+  }
 }

@@ -26,4 +26,8 @@ abstract class OpenglTextureTestPlatform extends PlatformInterface {
   Future<String?> getPlatformVersion() {
     throw UnimplementedError('platformVersion() has not been implemented.');
   }
+
+  Future<int> createTexture() {
+    throw UnimplementedError('createTexture() has not been implemented.');
+  }
 }
