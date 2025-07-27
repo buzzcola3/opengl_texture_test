@@ -51,6 +51,7 @@ class _MyAppState extends State<MyApp> {
 
   Future<void> _createTexture() async {
     final id = await _openglTextureTestPlugin.createTexture();
+    print(id);
     setState(() {
       _textureId = id;
     });

@@ -5,6 +5,7 @@
 #include <gtk/gtk.h>
 #include <glib-object.h>
 #include <sys/utsname.h>
+#include <stdio.h>
 
 #include <cstring>
 
@@ -35,7 +36,7 @@ static void opengl_texture_test_plugin_handle_method_call(
   if (strcmp(method, "getPlatformVersion") == 0) {
     response = get_platform_version();
   } else if (strcmp(method, "createTexture") == 0) {
-    self->texture_id = my_texture_register_with_registrar(self->opengl_texture_test_registrar);
+    self->texture_id = create_blue_pixel_texture(self->texture_registrar);
     response = FL_METHOD_RESPONSE(fl_method_success_response_new(
         fl_value_new_int(self->texture_id))); // Return the texture ID
   } else {
@@ -92,6 +93,9 @@ void opengl_texture_test_plugin_register_with_registrar(FlPluginRegistrar* regis
 
   plugin->texture_registrar = fl_plugin_registrar_get_texture_registrar(registrar);
   plugin->opengl_texture_test_registrar = registrar; // Store the registrar for later use
+
+  plugin->texture_id = create_blue_pixel_texture(plugin->texture_registrar);
+  //std::cout << "Texture ID: " << plugin->texture_id << std::endl;
   // Release the plugin instance now that the channel holds a reference
   g_object_unref(plugin);
 }

@@ -1,22 +1,17 @@
-#ifndef OPENGL_TRIANGLE_TEXTURE_H_
-#define OPENGL_TRIANGLE_TEXTURE_H_
+#pragma once
 
 #include <flutter_linux/flutter_linux.h>
 #include <glib-object.h>
 
 G_BEGIN_DECLS
 
-// Defines: 
-// - struct _MyTextureGL
-// - struct _MyTextureGLClass
-// - typedefs MyTextureGL, MyTextureGLClass
-// - my_texture_gl_get_type()
-// - MY_TEXTURE_GL(obj)
-G_DECLARE_FINAL_TYPE(MyTextureGL, my_texture_gl, MY, TEXTURE_GL, FlPixelBufferTexture)
+#define MY_TYPE_TEXTURE_GL (my_texture_gl_get_type())
+G_DECLARE_FINAL_TYPE(MyTextureGL, my_texture_gl, MY, TEXTURE_GL, FlTextureGL)
 
-// Function to register texture and return texture ID
-int64_t my_texture_register_with_registrar(FlPluginRegistrar* registrar);
+// Constructor function
+MyTextureGL* my_texture_gl_new();
+
+// Main function that your plugin calls
+int64_t create_blue_pixel_texture(FlTextureRegistrar* registrar);
 
 G_END_DECLS
-
-#endif  // OPENGL_TRIANGLE_TEXTURE_H_
