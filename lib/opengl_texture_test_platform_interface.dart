@@ -31,28 +31,4 @@ abstract class OpenglTextureTestPlatform extends PlatformInterface {
   Future<int> createTexture() {
     throw UnimplementedError('createTexture() has not been implemented.');
   }
-
-  Future<void> markTexture() {
-    throw UnimplementedError('markTexture() has not been implemented.');
-  }
-
-  Future<void> updateChecker() {
-    throw UnimplementedError('updateChecker() has not been implemented.');
-  }
-
-  Future<List<int>> createTwoTextures() {
-    throw UnimplementedError('createTwoTextures() has not been implemented.');
-  }
-
-  Future<void> markTextures() {
-    throw UnimplementedError('markTextures() has not been implemented.');
-  }
-
-  Future<List<int>> createFiveTextures() {
-    throw UnimplementedError('createFiveTextures() has not been implemented.');
-  }
-
-  Future<void> markAllTextures() {
-    throw UnimplementedError('markAllTextures() has not been implemented.');
-  }
 }

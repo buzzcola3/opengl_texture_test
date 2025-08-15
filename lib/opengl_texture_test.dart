@@ -9,28 +9,4 @@ class OpenglTextureTest {
   Future<int> createTexture() {
     return OpenglTextureTestPlatform.instance.createTexture();
   }
-
-  Future<void> markTexture() {
-    return OpenglTextureTestPlatform.instance.markTexture();
-  }
-
-  Future<void> updateChecker() {
-    return OpenglTextureTestPlatform.instance.updateChecker();
-  }
-
-  Future<List<int>> createTwoTextures() {
-    return OpenglTextureTestPlatform.instance.createTwoTextures();
-  }
-
-  Future<void> markTextures() {
-    return OpenglTextureTestPlatform.instance.markTextures();
-  }
-
-  Future<List<int>> createFiveTextures() {
-    return OpenglTextureTestPlatform.instance.createFiveTextures();
-  }
-
-  Future<void> markAllTextures() {
-    return OpenglTextureTestPlatform.instance.markAllTextures();
-  }
 }

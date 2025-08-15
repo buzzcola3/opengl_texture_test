@@ -1,7 +1,3 @@
-// A reusable GObject-based RGBA texture for Flutter Linux (FlTextureGL).
-// This template uploads frames provided as RGBA8 to an OpenGL texture in the
-// populate() callback. It keeps a CPU-side copy of the last frame.
-
 #include "opengl_rgba_texture.h"
 
 #include <epoxy/gl.h>
@@ -34,23 +30,15 @@ static gboolean texture_rgba_populate(FlTextureGL* texture,
 																			uint32_t* width,
 																			uint32_t* height,
 																			GError** error) {
-	printf("[TextureRGBA] populate() called\n");
 	TextureRGBA* self = (TextureRGBA*)texture;
 
 	if (self->gl_tex == 0) {
 		glGenTextures(1, &self->gl_tex);
-		GLenum err0 = glGetError();
 		glBindTexture(GL_TEXTURE_2D, self->gl_tex);
-		GLenum err1 = glGetError();
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-		GLenum err2 = glGetError();
-		if (err0 || err1 || err2) {
-			printf("[TextureRGBA] GL errors after texture init: %u %u %u (name=%u)\n",
-			       (unsigned)err0, (unsigned)err1, (unsigned)err2, (unsigned)self->gl_tex);
-		}
 	} else {
 		glBindTexture(GL_TEXTURE_2D, self->gl_tex);
 	}
@@ -73,12 +61,8 @@ static gboolean texture_rgba_populate(FlTextureGL* texture,
 					 GL_RGBA,
 					 GL_UNSIGNED_BYTE,
 					 self->pixels->data);
-		GLenum err3 = glGetError();
 		*width = (uint32_t)self->width;
 		*height = (uint32_t)self->height;
-		if (err3) {
-			printf("[TextureRGBA] GL error after TexImage2D frame: %u\n", (unsigned)err3);
-		}
 		lk.unlock();
 	} else {
 		lk.unlock();
@@ -93,17 +77,8 @@ static gboolean texture_rgba_populate(FlTextureGL* texture,
 					 GL_RGBA,
 					 GL_UNSIGNED_BYTE,
 					 one_px);
-		GLenum err4 = glGetError();
 		*width = 1;
 		*height = 1;
-		printf("[TextureRGBA] No frame yet; uploaded 1x1 fallback. expected=%d len=%u w=%d h=%d\n",
-		       expected,
-		       self->pixels ? self->pixels->len : 0u,
-		       self->width,
-		       self->height);
-		if (err4) {
-			printf("[TextureRGBA] GL error after TexImage2D fallback: %u\n", (unsigned)err4);
-		}
 	}
 
 	*target = GL_TEXTURE_2D;
@@ -129,7 +104,6 @@ static void texture_rgba_dispose(GObject* obj) {
 static void texture_rgba_class_init(TextureRGBAClass* klass) {
 	FL_TEXTURE_GL_CLASS(klass)->populate = texture_rgba_populate;
 	G_OBJECT_CLASS(klass)->dispose = texture_rgba_dispose;
-	g_print("[TextureRGBA] class initialized; populate wired.\n");
 }
 
 static void texture_rgba_init(TextureRGBA* self) {
@@ -149,13 +123,8 @@ int64_t texture_rgba_register(TextureRGBA* self, FlTextureRegistrar* registrar) 
 	if (self->registered_id != 0) return self->registered_id;
 	FlTexture* base = FL_TEXTURE(self);
 	gboolean ok = fl_texture_registrar_register_texture(registrar, base);
-	if (!ok) {
-		printf("[TextureRGBA] register FAILED self=%p\n", (void*)self);
-		self->registered_id = 0;
-		return 0;
-	}
+	if (!ok) { self->registered_id = 0; return 0; }
 	self->registered_id = fl_texture_get_id(base);
-	printf("[TextureRGBA] register self=%p -> id=%lld\n", (void*)self, (long long)self->registered_id);
 	return self->registered_id;
 }
 
